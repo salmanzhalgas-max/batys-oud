@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сайт жасау · Прайс</title>
+<meta name="claude:search" content="Сайт жасау қызметінің прайсы: лендинг, көп беттік сайт, интернет-дүкен, каталог, портфолио, онлайн жазылу. Қара-қызыл 3D дизайн, MacBook және телефон мокаптары, 10 минуттық таймер, -20% алдын ала төлемге, қазақша және орысша.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Inter:wght@400;500;600&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<style>
+/* VOICE: батыл, қымбат, нақты
+   IDEA: қара сахнада қалқып тұрған MacBook мен телефон, ішінде дайын сайт
+   COLOUR and TYPE: қара #070606, қызыл #e10600 / #ff3b30; Montserrat 900 + Inter
+   LAYOUT: 1100px, 3D hero, карталар торы, мобильде бір баған */
+:root{color-scheme:dark;--bg:#070606;--card:#120c0c;--line:#3a1412;--ink:#f6eeee;--mute:#b09a98;--red:#e10600;--red2:#ff4a3d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:transparent;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;margin:0;line-height:1.08;text-wrap:balance}
+h1{font-weight:900;font-size:clamp(34px,5.4vw,64px)}
+h2{font-weight:800;font-size:clamp(26px,3.6vw,42px)}
+h3{font-weight:800;font-size:20px}
+p{margin:0}
+.wrap{max-width:1100px;margin:0 auto}
+.band{padding:clamp(44px,7vw,88px) max(5vw,16px)}
+.mute{color:var(--mute)}
+.red{background:linear-gradient(120deg,var(--red2),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 32px;border-radius:99px;border:1px solid #ffffff45;background:linear-gradient(160deg,#ff4a3d40,#e1060018);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);color:#fff;font:800 16px Montserrat,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 10px 30px -12px #e10600cc,inset 0 1px 0 #ffffff66,inset 0 -1px 0 #ffffff14;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);background:linear-gradient(160deg,#ff4a3d70,#e1060035);box-shadow:0 14px 36px -10px #e10600,inset 0 1px 0 #ffffff80}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.timer{position:sticky;top:0;z-index:30;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 16px;text-align:center;background:linear-gradient(90deg,#8d0300,var(--red),#8d0300);color:#fff;font:700 15px Inter,sans-serif}
+.timer b{font:900 20px Montserrat,sans-serif;background:#070606;color:#fff;padding:2px 12px;border-radius:8px;font-variant-numeric:tabular-nums}
+.timer.end{background:#1a1212;color:var(--mute)}
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#050202}
+#bg i{position:absolute;display:block;border:1px solid #c4000b88;background:linear-gradient(180deg,#0a0202,#4a0508);box-shadow:inset 0 -40px 80px -40px #8d0300aa;animation:drift 22s ease-in-out infinite alternate}
+#bg i:nth-child(1){width:55vmax;height:55vmax;left:-20vmax;top:-26vmax;transform:rotate(45deg);background:linear-gradient(180deg,#2a0204,#5a0509)}
+#bg i:nth-child(2){width:70vmax;height:40vmax;right:-30vmax;top:8vmax;transform:rotate(45deg);animation-duration:28s;animation-delay:-6s}
+#bg i:nth-child(3){width:60vmax;height:34vmax;left:-26vmax;top:38vh;transform:rotate(45deg);animation-duration:25s;animation-delay:-12s}
+#bg i:nth-child(4){width:65vmax;height:36vmax;right:-14vmax;bottom:-30vmax;transform:rotate(45deg);animation-duration:30s;animation-delay:-3s}
+@keyframes drift{from{translate:-3vmax -2vmax}to{translate:4vmax 3vmax}}
+nav{border-bottom:1px solid #ffffff12}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(5vw,16px)}
+.logo{font:900 18px Montserrat,sans-serif;text-decoration:none;letter-spacing:.06em}
+.lang{display:flex;border:1px solid #ffffff30;border-radius:99px;overflow:hidden;background:#ffffff0d;backdrop-filter:blur(12px)}
+.lang button{background:transparent;border:0;color:var(--mute);font:700 14px Montserrat,sans-serif;padding:9px 16px;cursor:pointer}
+.lang button.on{background:linear-gradient(160deg,#ff4a3d99,#e1060066);color:#fff;box-shadow:inset 0 1px 0 #ffffff55}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px;align-items:center}
+.pill{display:inline-block;padding:7px 14px;border-radius:99px;border:1px solid #e1060088;background:#e1060020;color:#ff8a80;font-weight:600;font-size:14px;margin-bottom:20px}
+.lead{font-size:18px;color:var(--mute);margin:20px 0 28px;max-width:30em}
+.scene{height:520px;perspective:1400px;display:grid;place-items:center;margin-left:-90px}
+.rig{position:relative;width:520px;height:380px;transform-style:preserve-3d;animation:sway 10s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotateY(-22deg) rotateX(8deg)}50%{transform:rotateY(16deg) rotateX(4deg)}}
+.glow{position:absolute;left:50%;top:60%;width:560px;height:560px;margin:-280px;border-radius:50%;background:radial-gradient(#e1060055,transparent 65%);transform:translateZ(-150px);filter:blur(10px)}
+.ring{position:absolute;left:50%;top:50%;width:600px;height:600px;margin:-300px;border-radius:50%;border:1px dashed #ff3b3055;transform:rotateX(75deg) translateZ(-140px);animation:spin 28s linear infinite}
+.ring::after{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--red2);box-shadow:0 0 20px var(--red2)}
+@keyframes spin{to{transform:rotateX(75deg) translateZ(-140px) rotateZ(360deg)}}
+/* macbook */
+.mac{position:absolute;left:0;top:0;width:470px;transform-style:preserve-3d;transform:translateZ(0)}
+.lid{width:470px;height:296px;border-radius:16px 16px 4px 4px;background:#1b1b1d;border:2px solid #3a3a3e;padding:12px 12px 16px;box-shadow:0 40px 80px -24px #000,0 0 60px -20px #e10600;position:relative}
+.lid::after{content:"";position:absolute;top:4px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#000}
+.base{height:16px;margin:0 -26px;border-radius:2px 2px 18px 18px;background:linear-gradient(#cfcfd4,#8d8d93);position:relative;box-shadow:0 20px 40px -10px #000}
+.base::before{content:"";position:absolute;left:50%;top:0;width:90px;height:5px;margin-left:-45px;border-radius:0 0 8px 8px;background:#6d6d72}
+.scr{width:100%;height:100%;border-radius:6px;overflow:hidden;background:#0a0707;position:relative}
+/* mini site inside screens (scaled by font-size) */
+.ms{position:absolute;inset:0;font-size:var(--u,10px);padding:1.2em;background:radial-gradient(90% 70% at 80% 0,#5a0a07,#0a0707 65%);color:#fff;font-family:Montserrat,sans-serif;overflow:hidden}
+.ms .bar{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:1em}
+.ms .bar i{display:block;width:1.6em;height:.5em;border-radius:3px;background:#ffffff55;box-shadow:0 .8em #ffffff55}
+.ms h4{margin:2.2em 0 .6em;font:900 2.4em/1.05 Montserrat,sans-serif;max-width:7em}
+.ms h4 em{font-style:normal;color:#ff4a3d}
+.ms p{font:500 1em/1.4 Inter,sans-serif;color:#d9c3c0;max-width:17em}
+.ms u{display:inline-block;margin-top:1.2em;padding:.7em 1.4em;border-radius:.6em;background:#e10600;text-decoration:none;font-weight:800;font-size:1em;box-shadow:0 0 2em #e10600aa}
+.ms .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;margin-top:1.6em}
+.ms .tiles b{display:block;height:4.4em;border-radius:.7em;background:linear-gradient(150deg,#ff4a3d55,#e1060018);border:1px solid #ff4a3d44}
+.mac .ms{--u:11px}
+/* phone */
+.phone{position:absolute;right:-70px;bottom:-50px;width:170px;height:350px;border-radius:30px;background:#141416;border:2px solid #44444a;padding:8px;transform:translateZ(120px) rotateY(-8deg);box-shadow:0 40px 70px -18px #000,0 0 50px -16px #e10600}
+.phone .scr{border-radius:23px}
+.phone .scr::before{content:"";position:absolute;top:6px;left:50%;width:52px;height:14px;margin-left:-26px;border-radius:9px;background:#000;z-index:3}
+.phone .ms{--u:7.5px;padding:2.6em 1.2em 1em}
+.float{position:absolute;border-radius:14px;padding:11px 14px;font:800 13px Montserrat,sans-serif;background:linear-gradient(150deg,#ffffff20,#ffffff08);border:1px solid #ffffff30;backdrop-filter:blur(10px);box-shadow:0 20px 40px -14px #000;white-space:nowrap;animation:bob 5s ease-in-out infinite}
+.float small{display:block;font:500 11px Inter,sans-serif;color:var(--mute)}
+.f1{left:-60px;top:20px;transform:translateZ(140px)}
+.f2{right:-40px;top:-20px;transform:translateZ(180px);animation-delay:-2s}
+.f3{left:-30px;bottom:-30px;transform:translateZ(100px);animation-delay:-3.5s}
+@keyframes bob{50%{margin-top:-12px}}
+/* cards */
+.head{margin-bottom:34px;display:grid;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:20px;background:linear-gradient(170deg,#1c0f0ecc,#120c0ccc);backdrop-filter:blur(8px);border:1px solid var(--line);transition:transform .35s,box-shadow .35s,border-color .35s;transform-style:preserve-3d}
+.card:hover{transform:perspective(900px) rotateX(5deg) rotateY(-6deg) translateY(-6px);border-color:var(--red);box-shadow:0 30px 50px -24px #e10600cc}
+.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--red2),#8d0300);color:#fff;font:900 20px Montserrat,sans-serif;box-shadow:6px 8px 0 -2px #3a0907}
+.card p.d{color:var(--mute);font-size:15px;flex:1}
+.old{color:var(--mute);text-decoration:line-through;font:600 15px Montserrat,sans-serif;min-height:22px;visibility:hidden}
+.on-sale .old{visibility:visible}
+.price{font:900 clamp(22px,2.8vw,28px) Montserrat,sans-serif;white-space:nowrap}
+.card .btn{min-height:46px;font-size:15px;margin-top:6px}
+.badge{position:absolute;top:18px;right:18px;font:800 12px Montserrat,sans-serif;background:var(--red);color:#fff;padding:4px 10px;border-radius:99px;display:none}
+.on-sale .badge{display:block}
+.offer{margin-top:34px;padding:26px;border-radius:20px;border:1px solid var(--red);background:linear-gradient(120deg,#e1060030,#e1060008);font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.step{padding:22px;border-radius:18px;border:1px solid var(--line);background:#120c0ccc;backdrop-filter:blur(8px)}
+.step b{font:900 30px Montserrat,sans-serif;color:var(--red2)}
+.step p{color:var(--mute);margin-top:6px;font-size:15px}
+footer{border-top:1px solid #ffffff12;padding:30px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(26px) perspective(800px) rotateX(8deg);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:960px){.scene{margin-left:0;display:block;position:relative;overflow:hidden}.rig{position:absolute;left:50%;top:50%;margin:-190px 0 0 -290px}.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{height:420px;margin-top:10px}.rig{animation:none;transform:scale(.72) rotateY(-14deg) rotateX(6deg)}}
+@media(max-width:560px){.rig{transform:scale(.5) rotateY(-12deg) rotateX(6deg)}.scene{height:330px}.f1,.f3{display:none}.btn{padding:0 22px}.price{white-space:normal}}
+@media(prefers-reduced-motion:reduce){#bg i{animation:none!important}*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="timer" id="timer" role="timer"><span id="tlabel"></span><b id="tleft">10:00</b></div>
+<nav><div class="wrap">
+  <a class="logo red" href="#top">WEB · STUDIO</a>
+  <div class="lang" role="group" aria-label="Тіл / Язык"><button data-l="kk" class="on">ҚАЗ</button><button data-l="ru">РУС</button></div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <span class="pill" data-i="pill"></span>
+    <h1 data-i="h1"></h1>
+    <p class="lead" data-i="lead"></p>
+    <a class="btn" href="#prices" data-i="cta"></a>
+  </div>
+  <div class="scene" aria-hidden="true"><div class="rig">
+    <div class="glow"></div><div class="ring"></div>
+    <div class="mac"><div class="lid"><div class="scr" data-ms></div></div><div class="base"></div></div>
+    <div class="phone"><div class="scr" data-ms></div></div>
+    <div class="float f1" data-i="fl1"></div>
+    <div class="float f2" data-i="fl2"></div>
+    <div class="float f3" data-i="fl3"></div>
+  </div></div>
+</div></header>
+
+<section class="band" id="prices"><div class="wrap">
+  <div class="head reveal"><h2 data-i="h2"></h2><p class="mute" data-i="sub"></p></div>
+  <div class="grid" id="grid"></div>
+  <div class="offer reveal" id="offer"></div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <div class="head reveal"><h2 data-i="hh"></h2></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band" id="contact" style="text-align:center;background:radial-gradient(50% 80% at 50% 100%,#4a090799,transparent)"><div class="wrap reveal">
+  <h2 data-i="ch"></h2>
+  <p class="mute" style="margin:14px 0 26px" data-i="cp"></p>
+  <a class="btn" id="cta2" href="#contact" data-i="cb"></a>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 WEB · STUDIO</span><span data-i="foot"></span></div></footer>
+
+<script>
+{
+const PHONE='77780953071';
+const T={
+kk:{pill:'Сайт жасау қызметі',h1:'Бизнесіңізге <span class="red">күшті сайт</span> жасаймыз',lead:'Лендингтен интернет-дүкенге дейін. Компьютерде де, телефонда да мінсіз ашылатын, көз тартатын сайттар.',cta:'Бағаларды көру',
+fl1:'Адаптив<small>телефон мен компьютер</small>',fl2:'Жылдам<small>1–3 күнде дайын</small>',fl3:'3D дизайн<small>ерекше көрініс</small>',
+ms:['Сіздің <em>брендіңіз</em>','Заманауи сайт, ол сатады.','Тапсырыс'],
+h2:'Прайс',sub:'Баға сайттың күрделілігіне байланысты. Нақтысын сұранысыңызға қарай айтамыз.',
+tl:'10 минут ішінде алдын ала төлем аударсаңыз — -20% жеңілдік',tlEnd:'Жеңілдік уақыты аяқталды',
+off:'Таймер бітпей тұрып алдын ала төлем аударсаңыз, кез келген сайтқа <b class="red">20% жеңілдік</b> беріледі.',saleEnd:'Жеңілдік уақыты аяқталды. Қалыпты баға қолданылады.',
+ord:'Тапсырыс беру',hh:'Қалай жұмыс істейміз',
+st:[['1','Сұраныс','Не керегін айтасыз, біз түсініп, нақты бағасын атаймыз.'],['2','Алдын ала төлем','Төлем аударасыз, жұмыс басталады. Таймер кезінде -20%.'],['3','Жасау','Дизайн мен сайтты жасап, көрсетеміз, түзетулер енгіземіз.'],['4','Іске қосу','Сайтты жариялап, қалай жұмыс істейтінін көрсетеміз.']],
+ch:'Сайтыңызды бүгін бастаймыз',cp:'WhatsApp-қа жазыңыз, жылдам жауап береміз.',cb:'WhatsApp-қа жазу',foot:'Қазақстан бойынша жұмыс істейміз',
+sites:[['Лендинг','Бір беттік сайт','Бір ұсыныс, бір мақсат. Жарнамаға өте ыңғайлы.',20000,30000],['Көп беттік сайт','Компания сайты','Басты бет, қызметтер, біз туралы, байланыс және т.б.',55000,130000],['Интернет-дүкен','Онлайн сатылым','Тауар каталогы, себет, тапсырыс қабылдау.',80000,220000],['Каталог сайт','Тауар мен қызмет каталогы','Өнімдеріңізді әдемі көрсетіп, сұраныс қабылдайды.',50000,120000],['Портфолио сайт','Жеке сайт','Жұмыстарыңыз бен өзіңізді таныстыратын жеке сайт.',30000,70000],['Онлайн жазылу сайты','Жазылу жүйесі','Клиент өзі уақыт таңдап жазылады. Салон, клиника, студия үшін.',80000,150000]]},
+ru:{pill:'Создание сайтов',h1:'Создадим <span class="red">мощный сайт</span> для вашего бизнеса',lead:'От лендинга до интернет-магазина. Сайты, которые привлекают внимание и отлично открываются и на компьютере, и на телефоне.',cta:'Смотреть цены',
+fl1:'Адаптив<small>телефон и компьютер</small>',fl2:'Быстро<small>готово за 1–3 дня</small>',fl3:'3D дизайн<small>необычный вид</small>',
+ms:['Ваш <em>бренд</em>','Современный сайт, который продаёт.','Заказать'],
+h2:'Прайс',sub:'Цена зависит от сложности сайта. Точную назовём после вашей заявки.',
+tl:'Переведите предоплату за 10 минут и получите скидку 20%',tlEnd:'Время скидки закончилось',
+off:'Переведите предоплату до конца таймера и получите <b class="red">скидку 20%</b> на любой сайт.',saleEnd:'Время скидки закончилось. Действует обычная цена.',
+ord:'Заказать',hh:'Как мы работаем',
+st:[['1','Заявка','Вы рассказываете, что нужно, мы называем точную цену.'],['2','Предоплата','Вы переводите предоплату, и мы начинаем. Пока идёт таймер, скидка -20%.'],['3','Разработка','Делаем дизайн и сайт, показываем и вносим правки.'],['4','Запуск','Публикуем сайт и показываем, как им пользоваться.']],
+ch:'Начнём ваш сайт уже сегодня',cp:'Напишите нам в WhatsApp, ответим быстро.',cb:'Написать в WhatsApp',foot:'Работаем по всему Казахстану',
+sites:[['Лендинг','Одностраничный сайт','Одно предложение, одна цель. Отлично подходит для рекламы.',20000,30000],['Многостраничный сайт','Сайт компании','Главная, услуги, о нас, контакты и другие страницы.',55000,130000],['Интернет-магазин','Онлайн-продажи','Каталог товаров, корзина, приём заказов.',80000,220000],['Сайт-каталог','Каталог товаров и услуг','Красиво показывает продукцию и принимает заявки.',50000,120000],['Сайт-портфолио','Личный сайт','Личный сайт, который представляет вас и ваши работы.',30000,70000],['Сайт онлайн-записи','Система записи','Клиент сам выбирает время. Для салонов, клиник, студий.',80000,150000]]}
+};
+const f=n=>n.toLocaleString('ru-RU').replace(/\s/g,'\u00A0');
+const disc=n=>Math.round(n*.8);
+let lang='kk',left=600000;
+const end=(()=>{let e=Date.now()+600000;try{const v=+localStorage.getItem('dealEnd');if(v)e=v;else localStorage.setItem('dealEnd',e)}catch(_){}return e})();
+const mmss=ms=>String(Math.floor(ms/60000)).padStart(2,'0')+':'+String(Math.floor(ms/1000)%60).padStart(2,'0');
+function render(){
+  const t=T[lang],sale=left>0;
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=t[el.dataset.i];if(v!=null)el.innerHTML=v});
+  document.querySelectorAll('[data-ms]').forEach(el=>{el.innerHTML=`<div class="ms"><div class="bar"><span>WEB·STUDIO</span><i></i></div><h4>${t.ms[0]}</h4><p>${t.ms[1]}</p><u>${t.ms[2]}</u><div class="tiles"><b></b><b></b><b></b></div></div>`});
+  document.getElementById('tlabel').textContent=sale?t.tl:t.tlEnd;
+  document.getElementById('offer').innerHTML=sale?t.off:t.saleEnd;
+  document.getElementById('grid').innerHTML=t.sites.map((s,i)=>`<div class="card reveal in ${sale?'on-sale':''}"><span class="badge">-20%</span><div class="ic">${i+1}</div><h3>${s[0]}</h3><p class="mute" style="font-size:14px">${s[1]}</p><p class="d">${s[2]}</p><div class="old">${f(s[3])} – ${f(s[4])} ₸</div><div class="price red">${sale?f(disc(s[3]))+' – '+f(disc(s[4])):f(s[3])+' – '+f(s[4])} ₸</div><a class="btn order" href="#contact" data-s="${s[0]}">${t.ord}</a></div>`).join('');
+  document.getElementById('steps').innerHTML=t.st.map(s=>`<div class="step reveal in"><b>${s[0]}</b><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+  document.querySelectorAll('.order,#cta2').forEach(a=>{const s=a.dataset.s;const txt=lang==='kk'?(s?'Маған осы сайт түрі керек: '+s:'Маған сайт керек'):(s?'Мне нужен этот тип сайта: '+s:'Мне нужен сайт');a.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(txt);a.target='_blank';a.rel='noopener'});
+}
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch(_){}render()});
+try{const l=localStorage.getItem('lang');if(l&&T[l])lang=l}catch(_){}
+const TB=document.getElementById('timer'),TL=document.getElementById('tleft');
+const tick=()=>{const was=left>0;left=end-Date.now();if(left<=0){left=0;TL.textContent='00:00';TB.classList.add('end');if(was)render();clearInterval(id);return}TL.textContent=mmss(left)};
+left=end-Date.now();const id=setInterval(tick,1000);tick();render();
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+const rig=document.querySelector('.rig'),scene=document.querySelector('.scene');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&matchMedia('(pointer:fine)').matches&&innerWidth>960){
+  scene.addEventListener('mousemove',e=>{const r=scene.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;rig.style.animation='none';rig.style.transform=`rotateY(${x*44}deg) rotateX(${-y*24}deg)`});
+  scene.addEventListener('mouseleave',()=>{rig.style.transform='';rig.style.animation=''});
+}
+}
+</script>
+</body>
+</html>
